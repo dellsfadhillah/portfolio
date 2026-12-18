@@ -1,0 +1,41 @@
+name: Set portfolio page title
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/set-portfolio-title.yml"
+permissions:
+  contents: write
+jobs:
+  update-title:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update page and share preview metadata
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("index.html")
+          html = p.read_text(encoding="utf-8")
+          old = "<title>Fadhillah | Content & Digital Experiences</title>"
+          new = "<title>Fadhillah Portfolio</title>"
+          if old not in html and new not in html:
+              raise SystemExit("Expected title was not found; stopping without changes.")
+          html = html.replace(old, new, 1)
+          if 'property="og:title"' not in html:
+              anchor = '<meta name="description" content="Fadhillah\'s portfolio. Social media strategy, product design, and a love of movement.">'
+              metadata = """<meta property="og:title" content="Fadhillah Portfolio">
+          <meta property="og:description" content="Fadhillah’s portfolio — content strategy, social media, and digital experiences.">
+          <meta name="twitter:card" content="summary">
+          <meta name="twitter:title" content="Fadhillah Portfolio">
+          <meta name="twitter:description" content="Fadhillah’s portfolio — content strategy, social media, and digital experiences.">"""
+              if anchor in html:
+                  html = html.replace(anchor, anchor + "\n" + metadata, 1)
+          p.write_text(html, encoding="utf-8")
+          PY
+      - name: Commit update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || (git commit -m "Set portfolio title to Fadhillah Portfolio" && git push)
