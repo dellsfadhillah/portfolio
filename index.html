@@ -216,25 +216,51 @@ a:active,button:active{transform:translateY(1px) scale(.96)!important}
 @media(max-width:700px){.portrait-frame{width:min(210px,100%)}}
 @media(prefers-reduced-motion:reduce){.portrait-frame{transition:none!important}.portrait-frame:hover{transform:rotate(0deg)!important}}
 
-/* Click-open social campaign case studies */
-.case-dialog{width:min(980px,calc(100% - 32px));max-height:min(90vh,900px);padding:0;border:1px solid #e3e6ed;border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:0 28px 90px rgba(24,32,46,.22);overflow:auto}
-.case-dialog::backdrop{background:rgba(23,25,31,.48);backdrop-filter:blur(4px)}
-.case-dialog-inner{padding:36px}
-.case-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:28px}
-.case-dialog-head .eyebrow{margin-bottom:9px}
-.case-dialog-head h2{font:600 clamp(30px,4vw,44px)/1.08 Manrope,Arial,sans-serif;letter-spacing:-.06em;margin:0}
-.case-dialog-head p:last-child{font-size:13px;line-height:1.6;color:#777d87;margin:10px 0 0}
-.case-close{flex:0 0 auto;width:40px;height:40px;border:1px solid #d9dde5;border-radius:50%;background:#fff;color:#555d6a;font-size:24px;line-height:1;cursor:pointer}
-.campaign-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.campaign-card{overflow:hidden;background:#fff;border:1px solid #e6e8ed;border-radius:16px;box-shadow:0 12px 30px rgba(37,48,68,.04)}
-.campaign-art{height:220px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-.campaign-art-mitools{background:linear-gradient(145deg,#e7edf8,#f5f6fa 60%,#dce5f3)}.campaign-art-website{background:linear-gradient(145deg,#edeef4,#e1e7f2)}
-.campaign-kicker{position:absolute;left:16px;top:15px;color:#64738d;font-size:9px;font-weight:700;letter-spacing:.14em}
-.mitools-mark{font:800 38px Manrope,Arial,sans-serif;letter-spacing:-.08em;color:#263044}.mitools-mark span{color:#879dd2}.campaign-art-caption{margin-top:7px;color:#6d7480;font-size:12px}
-.site-card{width:68%;min-height:120px;background:#fff;border:1px solid #d9deea;border-radius:11px;box-shadow:0 13px 26px rgba(40,52,74,.1);padding:22px 18px;display:flex;flex-direction:column;justify-content:center;transform:rotate(-3deg)}.site-card b{font:700 18px Manrope,Arial,sans-serif;letter-spacing:-.05em;color:#252a35}.site-card small{font-size:9px;line-height:1.6;color:#8a8e98;margin-top:9px}
-.campaign-copy{padding:20px}.campaign-meta{font-size:9px;font-weight:700;letter-spacing:.13em;color:#8992a1;margin:0 0 9px}.campaign-copy h3{font:700 19px/1.25 Manrope,Arial,sans-serif;letter-spacing:-.045em;margin:0}.campaign-summary{font-size:12px;line-height:1.6;color:#717782;margin:10px 0 13px}.contribution{border-top:1px solid #eceef2;padding-top:11px;font-size:11px;line-height:1.55;color:#737984}.contribution strong{display:block;color:#3c4350;font-size:10px;margin-bottom:3px}.campaign-links{display:flex;gap:14px;flex-wrap:wrap}.campaign-link{display:inline-flex;align-items:center;gap:6px;margin-top:9px;color:#53688e;font-size:11px;font-weight:700}.campaign-link:hover{color:#2e3d58}
-.metric-float{position:absolute;z-index:2;padding:8px 10px;border:1px solid rgba(255,255,255,.85);border-radius:99px;background:rgba(255,255,255,.9);box-shadow:0 6px 18px rgba(40,52,74,.08);font-size:10px;font-weight:700;color:#52627d;white-space:nowrap}.metric-likes{left:7%;bottom:13%;transform:rotate(-5deg)}.metric-reach{right:6%;bottom:12%;transform:rotate(4deg)}.metric-float svg{width:12px;height:12px;display:inline-block;vertical-align:-2px;margin-right:4px;stroke:currentColor;stroke-width:1.7;fill:none}
-@media(max-width:700px){.case-dialog-inner{padding:22px}.campaign-grid{grid-template-columns:1fr}.campaign-art{height:205px}.case-dialog-head h2{font-size:30px}.metric-float{font-size:9px;padding:7px 9px}}
+/* Full-page stories for each work card */
+[data-page][hidden]{display:none!important}
+a.work-card{text-decoration:none}
+.story{padding:56px 0 30px;text-align:center}
+.story-head{max-width:680px;margin:0 auto 120px}
+.story-back{display:inline-block;margin-bottom:46px;font-size:13px;font-weight:600;color:#727987;transition:transform .25s ease,color .25s ease}
+.story-head .section-title{outline:none}
+.story-lead{max-width:540px;margin:24px auto 0;font-size:17px;line-height:1.7;color:#6e6e70;text-wrap:pretty}
+.story-block{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,580px) minmax(0,1fr);column-gap:36px;margin-bottom:140px}
+.story-block-wide{grid-template-columns:minmax(0,1fr) minmax(0,700px) minmax(0,1fr)}
+.story-side{position:relative;min-height:230px}
+.story-text h2{font:600 clamp(28px,3.1vw,42px)/1.15 Manrope,Arial,sans-serif;letter-spacing:-.055em;margin:0 0 24px;text-wrap:balance}
+.story-text h3{font:700 20px/1.3 Manrope,Arial,sans-serif;letter-spacing:-.04em;margin:0 0 14px}
+.story-text p{max-width:580px;margin:0 auto 18px;font-size:16px;line-height:1.8;color:#5f6167;text-wrap:pretty}
+.story-text p:last-child{margin-bottom:0}
+.story-text p a{color:#53688e;font-weight:600;text-decoration:underline;text-decoration-color:#b7c6e2;text-decoration-thickness:1.5px;text-underline-offset:4px;border-radius:4px;transition:color .2s ease,background .2s ease,text-decoration-color .2s ease}
+.story-tag{display:inline-block;margin-bottom:18px}
+.story-weeks{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin:42px 0 56px;padding:40px;border-radius:20px;background:#f0f1f2;text-align:left}
+.story-weeks h3{margin-bottom:20px}
+.story-weeks ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.story-weeks li{font-size:14px;line-height:1.6;color:#5f6167}
+.post-day{display:block;margin-bottom:3px;font-size:12px;font-weight:700;color:#5f759f}
+.story-text h3 ~ h3{margin-top:56px;margin-bottom:22px}
+.story-text blockquote{max-width:540px;margin:0 auto 30px;font:600 18px/1.55 Manrope,Arial,sans-serif;letter-spacing:-.025em;color:#2f3136;text-wrap:pretty}
+.story-text blockquote:last-child{margin-bottom:0}
+.story-text cite{display:block;margin-top:8px;font:500 13px/1.5 'DM Sans',Arial,sans-serif;letter-spacing:0;color:#777d87}
+.story-sticker{position:absolute;display:grid;place-items:center;width:72px;height:72px;border-radius:21px;border:1px solid #dedee2;background:#fff;color:#33363d;box-shadow:0 9px 24px rgba(28,28,35,.06);transform:rotate(var(--tilt,0deg));animation:appFloat 5.8s ease-in-out infinite;pointer-events:none}
+.story-sticker svg{display:block;width:32px;height:32px;fill:currentColor}
+.story-sticker.is-small{width:58px;height:58px;border-radius:17px}
+.story-sticker.is-small svg{width:26px;height:26px}
+.story-sticker.tone-blue{background:#eef2fb;border-color:#e4eaf6;color:#687fab}
+.story-sticker.tone-dark{background:#29292b;border-color:#29292b;color:#fff}
+.story-next{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+@media(hover:hover){.story-back:hover{transform:translateY(-3px);color:#7189bd}.story-text p a:hover{color:#2e3d58;background:#edf2fb;text-decoration-color:#879dd2}}
+@media(max-width:900px){
+ .story{padding-top:28px}.story-head{margin-bottom:84px}.story-back{margin-bottom:34px}
+ .story-block,.story-block-wide{display:block;position:relative;padding-top:92px;margin-bottom:96px}
+ .story-side{position:absolute;top:0;min-height:0;display:flex;gap:12px}
+ .story-side-left{right:calc(50% + 6px)}.story-side-right{left:calc(50% + 6px)}
+ .story-sticker,.story-sticker.is-small{position:static;width:50px;height:50px;border-radius:15px}
+ .story-sticker svg,.story-sticker.is-small svg{width:23px;height:23px}
+ .story-sticker.is-extra{display:none}
+}
+@media(max-width:560px){.story-lead{font-size:16px}.story-weeks{grid-template-columns:1fr;gap:38px;padding:28px 24px;margin:34px 0 46px}}
+@media(prefers-reduced-motion:reduce){.story-sticker{animation:none!important}.story-back,.story-text p a{transition:none!important}.story-back:hover{transform:none}}
 
 </style>
 </head>
@@ -244,6 +270,7 @@ a:active,button:active{transform:translateY(1px) scale(.96)!important}
   <nav class="nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a class="nav-pill" href="#contact">Let's connect <span aria-hidden="true"></span></a></nav>
 </header>
 <main>
+<div data-page="home">
 <section class="hero shell" aria-labelledby="hero-title">
     <div class="hero-apps" role="img" aria-label="Figma, Slack, Instagram, Threads, and X">
     <div class="app-sticker app-figma"><svg aria-hidden="true" focusable="false" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Figma</title><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg></div>
@@ -280,7 +307,7 @@ a:active,button:active{transform:translateY(1px) scale(.96)!important}
   <div class="section-top"><div><p class="eyebrow">Selected work</p><h2 class="section-title" id="work-title">My Creative Work</h2></div></div>
   <div class="projects">
   <article class="project-card">
-    <button class="work-card" type="button" aria-expanded="false" data-open-dialog="social-case-dialog" aria-haspopup="dialog" aria-label="Social &amp; Content, open campaign case studies">
+    <a class="work-card" href="#social" aria-label="Social &amp; Content, read about this work">
       <span class="work-stage" aria-hidden="true">
         <span class="work-paper work-paper-back"></span><span class="work-paper work-paper-middle"></span>
         <span class="work-front">
@@ -288,11 +315,11 @@ a:active,button:active{transform:translateY(1px) scale(.96)!important}
           <span class="work-meta">CONTENT &amp; STRATEGY</span><span class="work-name">Social &amp; Content</span>
         </span>
       </span>
-    </button>
+    </a>
     
   </article>
   <article class="project-card">
-    <button class="work-card" type="button" aria-expanded="false" aria-controls="design-description" aria-label="Product Design and UI/UX, show description">
+    <a class="work-card" href="#product-design" aria-label="Product Design and UI/UX, read about this work">
       <span class="work-stage" aria-hidden="true">
         <span class="work-paper work-paper-back"></span><span class="work-paper work-paper-middle"></span>
         <span class="work-front">
@@ -300,19 +327,10 @@ a:active,button:active{transform:translateY(1px) scale(.96)!important}
           <span class="work-meta">DIGITAL EXPERIENCES</span><span class="work-name">Product Design / UI/UX</span>
         </span>
       </span>
-    </button>
+    </a>
     <div class="work-description" id="design-description"><p>Exploring how people interact with digital products through UI/UX and product design.</p><p class="work-focus">Focus <span aria-hidden="true">·</span> <strong>UI/UX &amp; human-computer interaction</strong></p></div>
   </article>
 </div>
-<dialog class="case-dialog" id="social-case-dialog" aria-labelledby="social-case-title">
-  <div class="case-dialog-inner">
-    <div class="case-dialog-head"><div><p class="eyebrow">Selected work</p><h2 id="social-case-title">Social Campaigns &amp; Content</h2><p>Campaign ideas brought to life through copy, storyboards, and visuals.</p></div><button class="case-close" type="button" data-close-dialog aria-label="Close case studies">×</button></div>
-    <div class="campaign-grid">
-      <article class="campaign-card"><div class="campaign-art campaign-art-mitools" aria-hidden="true"><span class="campaign-kicker">PRODUCT SPOTLIGHT</span><span class="metric-float metric-likes"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"/></svg>31 likes</span><span class="metric-float metric-reach"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>Views / reach · Insights</span><span class="mitools-mark">mitools<span>.</span></span><span class="campaign-art-caption">Tools for creative work</span></div><div class="campaign-copy"><p class="campaign-meta">MITOOLS · INSTAGRAM REEL</p><h3>Creative tools, easier to discover.</h3><p class="campaign-summary">A short-form campaign introducing Mitools as a place to discover and share useful tools for creative work.</p><p class="contribution"><strong>My contribution</strong>Campaign idea, copywriting, storyboard, visual development, and creative brief.</p><a class="campaign-link" href="https://www.instagram.com/reel/Dg98h_7zAQ2/" target="_blank" rel="noopener noreferrer">Watch the live Reel</a></div></article>
-      <article class="campaign-card"><div class="campaign-art campaign-art-website" aria-hidden="true"><span class="campaign-kicker">WEBSITE LAUNCH</span><span class="site-card"><b>Odama, in a new light.</b><small>Product design · Brand storytelling · Digital experiences</small></span></div><div class="campaign-copy"><p class="campaign-meta">ODAMA · INSTAGRAM + THREADS</p><h3>A new website, told as a journey.</h3><p class="campaign-summary">A launch campaign introducing Odama’s new website and its services, from product design and brand storytelling to end-to-end websites and AI strategy.</p><p class="contribution"><strong>My contribution</strong>Campaign concept, copywriting, storyboard, and visual development.</p><div class="campaign-links"><a class="campaign-link" href="https://www.instagram.com/odamastudio/reel/DfrOgsggGj5/" target="_blank" rel="noopener noreferrer">Instagram Reel</a><a class="campaign-link" href="https://www.threads.com/@odamastudio/post/DfzEsBxCD02/odamas-new-website-is-live-built-as-a-story-you-move-through-it-reveals-more-of" target="_blank" rel="noopener noreferrer">Threads post</a></div></div></article>
-    </div>
-  </div>
-</dialog>
 </section>
 <section class="shell" id="about" aria-labelledby="about-title">
   <div class="about">
@@ -320,6 +338,129 @@ a:active,button:active{transform:translateY(1px) scale(.96)!important}
     <div class="about-copy"><h2 id="about-title">I'm <em>Fadhillah.</em></h2><p>I'm a content and social media strategist based in Surakarta. I enjoy coming up with ideas, planning content, writing creative briefs, and bringing everything together.</p><p>I've also worked as a junior product designer, and I'm interested in UI/UX and human-computer interaction: the little details that shape how people experience digital products.</p><div class="tags"><span class="tag">Social media strategy</span><span class="tag">Product design</span><span class="tag">UI/UX</span><span class="tag">Surakarta · GMT+7</span></div><div class="about-actions"><button class="portfolio-button outline-button" type="button" aria-disabled="true" aria-label="Resume, coming soon" title="Resume coming soon">Resume <span aria-hidden="true"></span></button></div></div>
   </div>
 </section>
+</div>
+
+<article class="story shell" id="page-social" data-page="social" aria-labelledby="social-title" hidden>
+  <header class="story-head">
+    <a class="story-back" href="#work">Back to my work</a>
+    <p class="eyebrow">Content &amp; strategy</p>
+    <h1 class="section-title" id="social-title" tabindex="-1">Social &amp; Content</h1>
+    <p class="story-lead">I plan what gets posted, write the copy and brief the creative team. Here are four pieces of that work.</p>
+  </header>
+
+  <section class="story-block ">
+    <div class="story-side story-side-left" aria-hidden="true"><span class="story-sticker tone-white " style="right:34%;top:14%;--tilt:-10deg"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,34H182V24a6,6,0,0,0-12,0V34H86V24a6,6,0,0,0-12,0V34H48A14,14,0,0,0,34,48V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V48A14,14,0,0,0,208,34ZM48,46H74V56a6,6,0,0,0,12,0V46h84V56a6,6,0,0,0,12,0V46h26a2,2,0,0,1,2,2V82H46V48A2,2,0,0,1,48,46ZM208,210H48a2,2,0,0,1-2-2V94H210V208A2,2,0,0,1,208,210Zm-70-78a10,10,0,1,1-10-10A10,10,0,0,1,138,132Zm44,0a10,10,0,1,1-10-10A10,10,0,0,1,182,132ZM94,172a10,10,0,1,1-10-10A10,10,0,0,1,94,172Zm44,0a10,10,0,1,1-10-10A10,10,0,0,1,138,172Zm44,0a10,10,0,1,1-10-10A10,10,0,0,1,182,172Z"/></svg></span><span class="story-sticker tone-blue is-small" style="right:4%;top:58%;--tilt:8deg;animation-delay:-2s"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M26,128A70.08,70.08,0,0,1,96,58H209.51L195.76,44.24a6,6,0,0,1,8.48-8.48l24,24a6,6,0,0,1,0,8.48l-24,24a6,6,0,0,1-8.48-8.48L209.51,70H96a58.07,58.07,0,0,0-58,58,6,6,0,0,1-12,0Zm198-6a6,6,0,0,0-6,6,58.07,58.07,0,0,1-58,58H46.49l13.75-13.76a6,6,0,0,0-8.48-8.48l-24,24a6,6,0,0,0,0,8.48l24,24a6,6,0,0,0,8.48-8.48L46.49,198H160a70.08,70.08,0,0,0,70-70A6,6,0,0,0,224,122Z"/></svg></span></div>
+    <div class="story-text">
+      <h2>15 topics, 24 posts, one December</h2>
+      <p>For a design studio’s December calendar, I took 15 topics and planned them as 24 posts across Instagram, Threads, X, LinkedIn and Contra.</p>
+      <p>I matched each topic to the platform where it made the most sense. Case studies went to LinkedIn, where people are already reading for work. Questions and opinions went to Threads, because that’s where people reply.</p>
+      <p>Nine of the 24 were repurposed. I only reused a topic when it suited the second platform too, and never on the same day as the original.</p>
+      <p>Everything sat in one sheet with the date, platform, format and status of each post, so the team could see what was due next without having to ask.</p>
+    </div>
+    <div class="story-side story-side-right" aria-hidden="true"><span class="story-sticker tone-white is-small" style="left:6%;top:22%;--tilt:9deg;animation-delay:-3s"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></span><span class="story-sticker tone-dark is-small" style="left:38%;top:56%;--tilt:-8deg;animation-delay:-1s"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></span></div>
+  </section>
+
+  <section class="story-block ">
+    <div class="story-side story-side-left" aria-hidden="true"><span class="story-sticker tone-blue " style="right:16%;top:30%;--tilt:-9deg;animation-delay:-1.5s"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,59.76l-32-32a6,6,0,0,0-8.48,0l-96,96A6,6,0,0,0,90,128v32a6,6,0,0,0,6,6h32a6,6,0,0,0,4.24-1.76l96-96A6,6,0,0,0,228.24,59.76ZM125.51,154H102V130.49l66-66L191.51,88ZM200,79.51,176.49,56,192,40.49,215.51,64ZM222,128v80a14,14,0,0,1-14,14H48a14,14,0,0,1-14-14V48A14,14,0,0,1,48,34h80a6,6,0,0,1,0,12H48a2,2,0,0,0-2,2V208a2,2,0,0,0,2,2H208a2,2,0,0,0,2-2V128a6,6,0,0,1,12,0Z"/></svg></span></div>
+    <div class="story-text">
+      <h2>Mitools, from a brief to a Reel</h2>
+      <p>Mitools is a hand-picked collection of tools for creative work. This campaign invited people who had built one to submit it.</p>
+      <p>I came up with the idea, wrote the copy and storyboard, and helped shape the visuals. Then I put it all into a brief for the motion team. The message stayed simple: if you’ve built a great creative tool, stop keeping it a secret.</p>
+      <p>The brief asked for large type, real product screens, and separate layouts for portrait and landscape, so neither one would feel like a crop. You can watch the finished video <a href="https://www.instagram.com/reel/Dg98h_7zAQ2/" target="_blank" rel="noopener noreferrer">on Instagram</a>.</p>
+    </div>
+    <div class="story-side story-side-right" aria-hidden="true"><span class="story-sticker tone-dark " style="left:22%;top:34%;--tilt:10deg;animation-delay:-3.5s"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,106H86.68L209.53,73.57a6,6,0,0,0,4.26-7.38l-8.16-30a13.94,13.94,0,0,0-17-9.72L36.32,66.67a13.77,13.77,0,0,0-8.48,6.47,13.57,13.57,0,0,0-1.36,10.42L34,111.34c0,.22,0,.44,0,.66v88a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V112A6,6,0,0,0,216,106ZM125.75,55.48l33,19.07-42.43,11.2-33-19.07Zm66-17.41a1.92,1.92,0,0,1,2.34,1.26l6.57,24.18L175.26,70.2l-33-19.07ZM38.23,79.14a1.85,1.85,0,0,1,1.15-.87L66.86,71l33,19.08L44.66,104.68l-6.6-24.27A1.63,1.63,0,0,1,38.23,79.14ZM210,200a2,2,0,0,1-2,2H48a2,2,0,0,1-2-2V118H210Z"/></svg></span></div>
+  </section>
+
+  <section class="story-block ">
+    <div class="story-side story-side-left" aria-hidden="true"><span class="story-sticker tone-white " style="right:30%;top:20%;--tilt:8deg;animation-delay:-2.5s"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm89.8,96H173.89c-1.54-40.77-18.48-68.23-30.43-82.67A90.19,90.19,0,0,1,217.8,122ZM128,215.83a110,110,0,0,1-15.19-19.45A128.37,128.37,0,0,1,94.13,134h67.74a128.37,128.37,0,0,1-18.68,62.38A110,110,0,0,1,128,215.83ZM94.13,122a128.37,128.37,0,0,1,18.68-62.38A110,110,0,0,1,128,40.17a110,110,0,0,1,15.19,19.45A128.37,128.37,0,0,1,161.87,122Zm18.41-82.67c-12,14.44-28.89,41.9-30.43,82.67H38.2A90.19,90.19,0,0,1,112.54,39.33ZM38.2,134H82.11c1.54,40.77,18.48,68.23,30.43,82.67A90.19,90.19,0,0,1,38.2,134Zm105.26,82.67c11.95-14.44,28.89-41.9,30.43-82.67H217.8A90.19,90.19,0,0,1,143.46,216.67Z"/></svg></span><span class="story-sticker tone-blue is-small" style="right:2%;top:60%;--tilt:-9deg;animation-delay:-.5s"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M196.89,130.94,144.4,111.6,125.06,59.11a13.92,13.92,0,0,0-26.12,0L79.6,111.6,27.11,130.94a13.92,13.92,0,0,0,0,26.12L79.6,176.4l19.34,52.49a13.92,13.92,0,0,0,26.12,0L144.4,176.4l52.49-19.34a13.92,13.92,0,0,0,0-26.12Zm-4.15,14.86-55.08,20.3a6,6,0,0,0-3.56,3.56l-20.3,55.08a1.92,1.92,0,0,1-3.6,0L89.9,169.66a6,6,0,0,0-3.56-3.56L31.26,145.8a1.92,1.92,0,0,1,0-3.6l55.08-20.3a6,6,0,0,0,3.56-3.56l20.3-55.08a1.92,1.92,0,0,1,3.6,0l20.3,55.08a6,6,0,0,0,3.56,3.56l55.08,20.3a1.92,1.92,0,0,1,0,3.6ZM146,40a6,6,0,0,1,6-6h18V16a6,6,0,0,1,12,0V34h18a6,6,0,0,1,0,12H182V64a6,6,0,0,1-12,0V46H152A6,6,0,0,1,146,40ZM246,88a6,6,0,0,1-6,6H230v10a6,6,0,0,1-12,0V94H208a6,6,0,0,1,0-12h10V72a6,6,0,0,1,12,0V82h10A6,6,0,0,1,246,88Z"/></svg></span></div>
+    <div class="story-text">
+      <h2>Launching Odama’s new website</h2>
+      <p>Odama’s new website is a story you move through. Each section shows a little more of the studio, with retro details along the way. The launch had to feel the same, so the campaign let people discover the site instead of handing them a list of pages.</p>
+      <p>Each platform got its own angle. The <a href="https://www.instagram.com/odamastudio/reel/DfrOgsggGj5/" target="_blank" rel="noopener noreferrer">Instagram Reel</a> introduced what Odama does, from product design and brand storytelling to full websites and AI strategy. The <a href="https://www.threads.com/@odamastudio/post/DfzEsBxCD02/odamas-new-website-is-live-built-as-a-story-you-move-through-it-reveals-more-of" target="_blank" rel="noopener noreferrer">Threads post</a> was shorter and talked about the site itself: how it moves, and what you find in each section.</p>
+      <p>My part was the campaign concept, the copy, the storyboard and the visual development.</p>
+    </div>
+    <div class="story-side story-side-right" aria-hidden="true"><span class="story-sticker tone-blue " style="left:8%;top:18%;--tilt:-8deg;animation-delay:-4s"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span class="story-sticker tone-white is-small" style="left:42%;top:58%;--tilt:9deg;animation-delay:-2s"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></span></div>
+  </section>
+
+  <section class="story-block story-block-wide">
+    <div class="story-side story-side-left" aria-hidden="true"><span class="story-sticker tone-blue " style="right:26%;top:5%;--tilt:-10deg;animation-delay:-1s"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M244.1,122.63a13.56,13.56,0,0,0-8.3-6.4,72.62,72.62,0,0,0-24.17-2c4.67-20.63,1.62-36.91-1.45-46.4A14.16,14.16,0,0,0,193.7,58.3a84.21,84.21,0,0,0-29.76,13.11,92.6,92.6,0,0,0-27.52-34.6,14,14,0,0,0-16.85,0,92.7,92.7,0,0,0-27.51,34.6A84.16,84.16,0,0,0,62.29,58.3a14.15,14.15,0,0,0-16.47,9.54c-3.07,9.49-6.12,25.77-1.45,46.4a72.62,72.62,0,0,0-24.17,2,13.56,13.56,0,0,0-8.3,6.4,14,14,0,0,0-1.4,10.74C13.81,145.66,24,169,54.92,187.51S113.29,206,128,206s42.12,0,73.06-18.49,41.11-41.85,44.42-54.14A14,14,0,0,0,244.1,122.63ZM168.48,82.9A73.1,73.1,0,0,1,196.22,70a2.2,2.2,0,0,1,2.54,1.5C202.7,83.72,206.57,109,188.17,141a129.75,129.75,0,0,1-28,33.37C167.85,161,174,142.93,174,119.17A116.13,116.13,0,0,0,168.48,82.9ZM57.24,71.53A2.2,2.2,0,0,1,59.78,70,73.1,73.1,0,0,1,87.52,82.9,116.13,116.13,0,0,0,82,119.17c0,23.76,6.15,41.85,13.81,55.17a129.58,129.58,0,0,1-28-33.37C49.43,109,53.3,83.72,57.24,71.53ZM61.08,177.2c-27.3-16.31-36.15-36.42-39-47a2.08,2.08,0,0,1,.21-1.61,1.71,1.71,0,0,1,1-.8A62.16,62.16,0,0,1,48,126.72,126.25,126.25,0,0,0,57.43,147a141,141,0,0,0,41,44.72A114.83,114.83,0,0,1,61.08,177.2ZM128,192.86c-8.68-6.2-34-28.2-34-73.69,0-43.36,22.94-65.34,32.8-72.78a2,2,0,0,1,2.4,0c9.86,7.44,32.8,29.42,32.8,72.78C162,164.94,136.81,186.67,128,192.86Zm105.9-62.62c-2.85,10.54-11.7,30.65-39,47a114.83,114.83,0,0,1-37.38,14.47,141,141,0,0,0,41-44.72A126.25,126.25,0,0,0,208,126.72a62.16,62.16,0,0,1,24.73,1.11,1.71,1.71,0,0,1,1,.8A2.08,2.08,0,0,1,233.92,130.24Z"/></svg></span><span class="story-sticker tone-white is-small is-extra" style="right:8%;top:42%;--tilt:8deg;animation-delay:-3s"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,34H182V24a6,6,0,0,0-12,0V34H86V24a6,6,0,0,0-12,0V34H48A14,14,0,0,0,34,48V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V48A14,14,0,0,0,208,34ZM48,46H74V56a6,6,0,0,0,12,0V46h84V56a6,6,0,0,0,12,0V46h26a2,2,0,0,1,2,2V82H46V48A2,2,0,0,1,48,46ZM208,210H48a2,2,0,0,1-2-2V94H210V208A2,2,0,0,1,208,210Zm-70-78a10,10,0,1,1-10-10A10,10,0,0,1,138,132Zm44,0a10,10,0,1,1-10-10A10,10,0,0,1,182,132ZM94,172a10,10,0,1,1-10-10A10,10,0,0,1,94,172Zm44,0a10,10,0,1,1-10-10A10,10,0,0,1,138,172Zm44,0a10,10,0,1,1-10-10A10,10,0,0,1,182,172Z"/></svg></span><span class="story-sticker tone-dark is-small is-extra" style="right:34%;top:80%;--tilt:-7deg;animation-delay:-2s"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M225.91,74.79,181.22,30.1a14,14,0,0,0-19.8,0L38.1,153.41a13.94,13.94,0,0,0-4.1,9.9V208a14,14,0,0,0,14,14H216a6,6,0,0,0,0-12H110.49L225.91,94.59A14,14,0,0,0,225.91,74.79ZM93.52,210H48a2,2,0,0,1-2-2V163.31a2,2,0,0,1,.59-1.41L136,72.49,183.52,120ZM217.42,86.1,192,111.52,144.49,64,169.9,38.59a2,2,0,0,1,2.83,0l44.69,44.68A2,2,0,0,1,217.42,86.1Z"/></svg></span></div>
+    <div class="story-text">
+      <span class="tag story-tag">Concept</span>
+      <h2>Two weeks for a yoga studio in Ubud</h2>
+      <p>This one is a concept, not client work. I imagined a small yoga studio with a café downstairs and planned its first two weeks on Instagram.</p>
+      <p>I do yoga myself, and a first class can look intimidating from the outside. So week one is for people who have never been, and week two gives them a reason to come back.</p>
+      <div class="story-weeks">
+        <div><h3>Week one</h3><ul>
+          <li><span class="post-day">Monday · Reel</span>A first class from start to finish, from sandals at the door to tea afterwards.</li>
+          <li><span class="post-day">Wednesday · Carousel</span>Which class should I take? One slide per class, including how sweaty you’ll get.</li>
+          <li><span class="post-day">Friday · Story</span>Ask the teacher anything, with a question box.</li>
+          <li><span class="post-day">Sunday · Photo</span>The café at nine, when the morning class comes down for breakfast.</li>
+        </ul></div>
+        <div><h3>Week two</h3><ul>
+          <li><span class="post-day">Monday · Reel</span>Three stretches for shoulders that have been on a scooter all day.</li>
+          <li><span class="post-day">Wednesday · Carousel</span>Meet the teacher: how she started, and the pose she still falls out of.</li>
+          <li><span class="post-day">Friday · Carousel</span>The best questions from last week’s Story, answered. Repurposed.</li>
+          <li><span class="post-day">Sunday · Story</span>Next week’s timetable, with a link to book.</li>
+        </ul></div>
+      </div>
+      <h3>The brief for the first Reel</h3>
+      <p>Make a first class feel easy to walk into. Keep it vertical and under 25 seconds, filmed at the eye level of someone new: sandals by the door, picking a mat, the teacher saying hello, a wobbly tree pose, then tea. Use natural light and the sound of the room. Leave the wobble in. No perfect handstands. End on the class time and the line “Mats are here. Just bring yourself.”</p>
+      <h3>Three captions</h3>
+      <blockquote>Nobody is looking at your tree pose. We’re all busy trying not to fall out of ours. Beginner class, every morning at 8.<cite>For the first-class Reel</cite></blockquote>
+      <blockquote>Class ends at 9. Banana pancakes start at 9:01. You don’t have to do the first to get the second.<cite>For the café photo</cite></blockquote>
+      <blockquote>If your shoulders are up by your ears after the ride from Canggu, save this one. Try it after you’ve parked.<cite>For the scooter stretches Reel</cite></blockquote>
+    </div>
+    <div class="story-side story-side-right" aria-hidden="true"><span class="story-sticker tone-white " style="left:20%;top:9%;--tilt:9deg;animation-delay:-2.2s"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M82,56V24a6,6,0,0,1,12,0V56a6,6,0,0,1-12,0Zm38,6a6,6,0,0,0,6-6V24a6,6,0,0,0-12,0V56A6,6,0,0,0,120,62Zm32,0a6,6,0,0,0,6-6V24a6,6,0,0,0-12,0V56A6,6,0,0,0,152,62Zm94,58v8a38,38,0,0,1-36.94,38,94.55,94.55,0,0,1-31.13,44H208a6,6,0,0,1,0,12H32a6,6,0,0,1,0-12H62.07A94.34,94.34,0,0,1,26,136V88a6,6,0,0,1,6-6H208A38,38,0,0,1,246,120Zm-44,16V94H38v42a82.27,82.27,0,0,0,46.67,74h70.66A82.27,82.27,0,0,0,202,136Zm32-16a26,26,0,0,0-20-25.29V136a93.18,93.18,0,0,1-1.69,17.64A26,26,0,0,0,234,128Z"/></svg></span><span class="story-sticker tone-blue is-small is-extra" style="left:6%;top:48%;--tilt:-9deg;animation-delay:-4s"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span class="story-sticker tone-white is-small is-extra" style="left:36%;top:76%;--tilt:8deg;animation-delay:-1.2s"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm0,192a90,90,0,1,1,90-90A90.1,90.1,0,0,1,128,218Zm47.18-95.09-64-40A6,6,0,0,0,102,88v80a6,6,0,0,0,9.18,5.09l64-40a6,6,0,0,0,0-10.18ZM114,157.17V98.83L160.68,128Z"/></svg></span></div>
+  </section>
+  <nav class="story-next" aria-label="More work"><a class="portfolio-button outline-button" href="#work">Back to my work</a><a class="portfolio-button dark-placeholder" href="#product-design">See Product Design / UI/UX</a></nav>
+</article>
+
+<article class="story shell" id="page-product-design" data-page="product-design" aria-labelledby="design-title" hidden>
+  <header class="story-head">
+    <a class="story-back" href="#work">Back to my work</a>
+    <p class="eyebrow">Digital experiences</p>
+    <h1 class="section-title" id="design-title" tabindex="-1">Product Design / UI/UX</h1>
+    <p class="story-lead">I’ve worked as a junior product designer, designing landing pages and mobile screens in Figma. I studied Informatics, so I also think about how a design will be built.</p>
+  </header>
+
+  <section class="story-block ">
+    <div class="story-side story-side-left" aria-hidden="true"><span class="story-sticker tone-white " style="right:18%;top:22%;--tilt:-9deg;animation-delay:-1s"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,42H40A14,14,0,0,0,26,56V200a14,14,0,0,0,14,14H216a14,14,0,0,0,14-14V56A14,14,0,0,0,216,42ZM40,54H216a2,2,0,0,1,2,2V90H38V56A2,2,0,0,1,40,54ZM216,202H40a2,2,0,0,1-2-2V102H218v98A2,2,0,0,1,216,202Z"/></svg></span></div>
+    <div class="story-text">
+      <h2>Landing pages</h2>
+      <p>I design landing pages from the first section to the last. Before I touch the layout, I work out what a visitor needs to know first. That sets the order of the page: what the product is, why they can trust it, and what to do next.</p>
+      <p>Writing for social helps here too. If a headline doesn’t make sense in one read, I fix the words before I fix the design.</p>
+    </div>
+    <div class="story-side story-side-right" aria-hidden="true"><span class="story-sticker tone-blue " style="left:20%;top:36%;--tilt:8deg;animation-delay:-3s"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M166.59,134.1a1.91,1.91,0,0,1-.55-1.79,2,2,0,0,1,1.08-1.42l46.25-17.76.24-.1A14,14,0,0,0,212.38,87L52.29,34.7A13.95,13.95,0,0,0,34.7,52.29L87,212.38a13.82,13.82,0,0,0,12.6,9.6c.23,0,.46,0,.69,0A13.84,13.84,0,0,0,113,213.61a2.44,2.44,0,0,0,.1-.24l17.76-46.25a2,2,0,0,1,3.21-.53l51.31,51.31a14,14,0,0,0,19.8,0l12.69-12.69a14,14,0,0,0,0-19.8Zm42.82,62.63-12.68,12.68a2,2,0,0,1-2.83,0L142.59,158.1a14,14,0,0,0-22.74,4.32,2.44,2.44,0,0,0-.1.24L102,208.91a2,2,0,0,1-3.61-.26L46.11,48.57a1.87,1.87,0,0,1,.47-2A1.92,1.92,0,0,1,47.93,46a2.22,2.22,0,0,1,.64.1L208.65,98.38a2,2,0,0,1,.26,3.61l-46.25,17.76-.24.1a14,14,0,0,0-4.32,22.74h0l51.31,51.31A2,2,0,0,1,209.41,196.73Z"/></svg></span></div>
+  </section>
+
+  <section class="story-block ">
+    <div class="story-side story-side-left" aria-hidden="true"><span class="story-sticker tone-dark " style="right:26%;top:30%;--tilt:9deg;animation-delay:-2s"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M176,18H80A22,22,0,0,0,58,40V216a22,22,0,0,0,22,22h96a22,22,0,0,0,22-22V40A22,22,0,0,0,176,18ZM70,62H186V194H70ZM80,30h96a10,10,0,0,1,10,10V50H70V40A10,10,0,0,1,80,30Zm96,196H80a10,10,0,0,1-10-10V206H186v10A10,10,0,0,1,176,226Z"/></svg></span></div>
+    <div class="story-text">
+      <h2>Mobile screens</h2>
+      <p>I design for mobile as well. There’s less room on a phone, so I decide what each screen is for and let that lead. Then I check the small things, like whether the text is easy to read and whether the main button is within reach of a thumb.</p>
+    </div>
+    <div class="story-side story-side-right" aria-hidden="true"><span class="story-sticker tone-white is-small" style="left:12%;top:26%;--tilt:-8deg;animation-delay:-.6s"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M196.89,130.94,144.4,111.6,125.06,59.11a13.92,13.92,0,0,0-26.12,0L79.6,111.6,27.11,130.94a13.92,13.92,0,0,0,0,26.12L79.6,176.4l19.34,52.49a13.92,13.92,0,0,0,26.12,0L144.4,176.4l52.49-19.34a13.92,13.92,0,0,0,0-26.12Zm-4.15,14.86-55.08,20.3a6,6,0,0,0-3.56,3.56l-20.3,55.08a1.92,1.92,0,0,1-3.6,0L89.9,169.66a6,6,0,0,0-3.56-3.56L31.26,145.8a1.92,1.92,0,0,1,0-3.6l55.08-20.3a6,6,0,0,0,3.56-3.56l20.3-55.08a1.92,1.92,0,0,1,3.6,0l20.3,55.08a6,6,0,0,0,3.56,3.56l55.08,20.3a1.92,1.92,0,0,1,0,3.6ZM146,40a6,6,0,0,1,6-6h18V16a6,6,0,0,1,12,0V34h18a6,6,0,0,1,0,12H182V64a6,6,0,0,1-12,0V46H152A6,6,0,0,1,146,40ZM246,88a6,6,0,0,1-6,6H230v10a6,6,0,0,1-12,0V94H208a6,6,0,0,1,0-12h10V72a6,6,0,0,1,12,0V82h10A6,6,0,0,1,246,88Z"/></svg></span></div>
+  </section>
+
+  <section class="story-block ">
+    <div class="story-side story-side-left" aria-hidden="true"><span class="story-sticker tone-dark " style="right:14%;top:20%;--tilt:-10deg;animation-delay:-3.4s"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg></span></div>
+    <div class="story-text">
+      <h2>Variables in Figma</h2>
+      <p>Figma is the tool I’m most comfortable with. I set up variables for color, type and spacing early on, so when one value changes, every screen that uses it changes too.</p>
+    </div>
+    <div class="story-side story-side-right" aria-hidden="true"><span class="story-sticker tone-white " style="left:26%;top:30%;--tilt:9deg;animation-delay:-1.6s"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M40,86H74.6a30,30,0,0,0,58.8,0H216a6,6,0,0,0,0-12H133.4a30,30,0,0,0-58.8,0H40a6,6,0,0,0,0,12Zm64-24A18,18,0,1,1,86,80,18,18,0,0,1,104,62ZM216,170H197.4a30,30,0,0,0-58.8,0H40a6,6,0,0,0,0,12h98.6a30,30,0,0,0,58.8,0H216a6,6,0,0,0,0-12Zm-48,24a18,18,0,1,1,18-18A18,18,0,0,1,168,194Z"/></svg></span></div>
+  </section>
+
+  <section class="story-block ">
+    <div class="story-side story-side-left" aria-hidden="true"><span class="story-sticker tone-blue " style="right:28%;top:24%;--tilt:8deg;animation-delay:-2.6s"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M123.76,108.24a6,6,0,0,0,8.48,0l40-40a6,6,0,0,0,0-8.48l-40-40a6,6,0,0,0-8.48,0l-40,40a6,6,0,0,0,0,8.48ZM128,32.49,159.51,64,128,95.51,96.49,64Zm4.24,115.27a6,6,0,0,0-8.48,0l-40,40a6,6,0,0,0,0,8.48l40,40a6,6,0,0,0,8.48,0l40-40a6,6,0,0,0,0-8.48ZM128,223.51,96.49,192,128,160.49,159.51,192Zm108.24-99.75-40-40a6,6,0,0,0-8.48,0l-40,40a6,6,0,0,0,0,8.48l40,40a6,6,0,0,0,8.48,0l40-40A6,6,0,0,0,236.24,123.76ZM192,159.51,160.49,128,192,96.49,223.51,128Zm-83.76-35.75-40-40a6,6,0,0,0-8.48,0l-40,40a6,6,0,0,0,0,8.48l40,40a6,6,0,0,0,8.48,0l40-40A6,6,0,0,0,108.24,123.76ZM64,159.51,32.49,128,64,96.49,95.51,128Z"/></svg></span></div>
+    <div class="story-text">
+      <h2>Design systems</h2>
+      <p>From those variables I build a design system: buttons, inputs, cards, and the rules for using them. It keeps the landing page and the mobile screens looking like the same product, and a new screen doesn’t have to start from scratch.</p>
+    </div>
+    <div class="story-side story-side-right" aria-hidden="true"><span class="story-sticker tone-white " style="left:14%;top:28%;--tilt:-9deg;animation-delay:-.8s"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M199.37,55.31A101.32,101.32,0,0,0,128,26h-1A102,102,0,0,0,26,128c0,42.09,26.07,77.44,68,92.26A30.21,30.21,0,0,0,104.11,222,30.06,30.06,0,0,0,134,192a18,18,0,0,1,18-18h46.21a29.82,29.82,0,0,0,29.25-23.31A102.71,102.71,0,0,0,230,127.11,101.25,101.25,0,0,0,199.37,55.31ZM215.76,148a17.89,17.89,0,0,1-17.55,14H152a30,30,0,0,0-30,30,18,18,0,0,1-24,17C61,195.86,38,164.85,38,128a90,90,0,0,1,89.07-90H128a90.34,90.34,0,0,1,90,89.22A90.46,90.46,0,0,1,215.76,148ZM138,76a10,10,0,1,1-10-10A10,10,0,0,1,138,76ZM94,100A10,10,0,1,1,84,90,10,10,0,0,1,94,100Zm0,56a10,10,0,1,1-10-10A10,10,0,0,1,94,156Zm88-56a10,10,0,1,1-10-10A10,10,0,0,1,182,100Z"/></svg></span></div>
+  </section>
+  <nav class="story-next" aria-label="More work"><a class="portfolio-button outline-button" href="#work">Back to my work</a><a class="portfolio-button dark-placeholder" href="#social">See Social &amp; Content</a></nav>
+</article>
 <section class="contact shell" id="contact" aria-labelledby="contact-title"><p class="eyebrow">Let's connect</p><h2 id="contact-title">Good things start<br>with a <em>hello.</em></h2><p>Open to remote opportunities and thoughtful collaborations.</p><div class="contact-actions"><a class="portfolio-button dark-placeholder" href="mailto:imrokatunumifadhillah@gmail.com">Email me</a></div></section>
 </main>
 <footer class="footer shell"><span>© 2026 <strong>Fadhillah</strong> · Surakarta, Indonesia</span><a href="#top">Back to top </a></footer>
@@ -361,17 +502,43 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
 <script>
-document.querySelectorAll('.work-card').forEach(button => {
-  button.addEventListener('click', () => {
-    const dialogId = button.dataset.openDialog;
-    if (dialogId) { document.getElementById(dialogId)?.showModal(); return; }
-    const open = button.getAttribute('aria-expanded') !== 'true';
-    button.setAttribute('aria-expanded', String(open));
-    button.closest('.project-card').classList.toggle('is-open', open);
+/* Each work card opens as its own full page. The address changes too, so #social and #product-design can be shared as links. */
+(() => {
+  const pages = [...document.querySelectorAll('[data-page]')];
+  const titles = { home: 'Fadhillah Portfolio', social: 'Social & Content · Fadhillah', 'product-design': 'Product Design / UI/UX · Fadhillah' };
+  const jump = top => window.scrollTo({ top, behavior: 'instant' });
+  let current = 'home';
+  let homeScroll = 0;
+  const show = name => {
+    if (current === 'home' && name !== 'home') homeScroll = window.scrollY;
+    pages.forEach(page => { page.hidden = page.dataset.page !== name; });
+    document.title = titles[name];
+    current = name;
+  };
+  const route = first => {
+    const hash = location.hash.slice(1);
+    if (hash === 'contact') { document.getElementById('contact').scrollIntoView(); return; }
+    if (hash === 'social' || hash === 'product-design') {
+      show(hash);
+      jump(0);
+      if (first !== true) document.querySelector('#page-' + hash + ' h1').focus({ preventScroll: true });
+      return;
+    }
+    const cameFromStory = current !== 'home';
+    show('home');
+    if (hash === 'work' && cameFromStory && homeScroll > 0) { jump(homeScroll); return; }
+    if (hash && hash !== 'top') { document.getElementById(hash)?.scrollIntoView({ behavior: cameFromStory ? 'instant' : 'auto' }); return; }
+    if (cameFromStory) jump(hash === 'top' ? 0 : homeScroll);
+  };
+  document.querySelectorAll('.work-card').forEach(card => card.addEventListener('click', () => { homeScroll = window.scrollY; }));
+  document.querySelector('.footer a[href="#top"]').addEventListener('click', event => {
+    if (current === 'home') return;
+    event.preventDefault();
+    window.scrollTo({ top: 0 });
   });
-});
-document.querySelectorAll('[data-close-dialog]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
-document.querySelectorAll('dialog.case-dialog').forEach(dialog => dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); }));
+  window.addEventListener('hashchange', route);
+  route(true);
+})();
 </script>
 </body>
 </html>
